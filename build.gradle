@@ -2,13 +2,18 @@ plugins {
     id 'java'
 }
 
-group = 'org.example'
-version = '1.0'
+repositories {
+    mavenCentral() 
+}
 
-jar {
-    manifest {
-        attributes(
-                'Main-Class': 'org.example.Main'
-        )
-    }
+dependencies {
+    // 1. Adds Selenium to your project
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+    
+    // 2. Adds TestNG to your project
+    testImplementation 'org.testng:testng:7.10.2'
+}
+
+test {
+    useTestNG() 
 }
